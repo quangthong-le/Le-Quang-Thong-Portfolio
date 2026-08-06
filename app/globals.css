@@ -305,12 +305,30 @@ p {
 /* Homepage introduction and proof */
 
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
   padding-top: clamp(3.5rem, 7vw, 6rem);
   padding-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
 .hero-copy {
-  max-width: 68rem;
+  max-width: 50rem;
+}
+
+.hero-portrait {
+  width: min(100%, 23rem);
+  overflow: hidden;
+  justify-self: end;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-deep);
+  box-shadow: 0.75rem 0.75rem 0 var(--accent-soft);
+}
+
+.hero-portrait__image {
+  width: 100%;
+  height: auto;
 }
 
 .hero-eyebrow,
@@ -1497,6 +1515,11 @@ p {
 }
 
 @media (max-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
   .hero h1 {
     font-size: clamp(2.9rem, 7.5vw, 4rem);
   }
@@ -1600,7 +1623,14 @@ p {
   }
 
   .hero {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
     padding-top: 3.5rem;
+  }
+
+  .hero-portrait {
+    width: min(88%, 23rem);
+    justify-self: center;
   }
 
   .hero h1 {

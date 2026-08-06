@@ -74,6 +74,12 @@ export const siteContent = {
     headline: "I’m curious about how search, content, and websites work together.",
     introduction:
       "That curiosity keeps me involved from research and planning through WordPress publishing, technical checks, and performance monitoring.",
+    portrait: {
+      src: "/images/about/le-quang-thong.jpg",
+      alt: "Le Quang Thong",
+      width: 1920,
+      height: 2560,
+    },
     primaryAction: { label: "View selected work", href: "#work" },
     secondaryAction: { label: "Contact me", href: "#contact" },
   },
