@@ -56,7 +56,7 @@ export const siteContent = {
     name: "Le Quang Thong",
     role: "SEO Specialist",
     location: "Ho Chi Minh City, Vietnam",
-    email: "thong7102003@gmail.com",
+    email: "thong17102003@gmail.com",
     phone: "+84 314 8618" as string | undefined,
     phoneHref: "+843148618",
     resumeUrl: "/cv.pdf" as string | undefined,
