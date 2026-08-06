@@ -347,8 +347,8 @@ p {
   border-left: 3px solid var(--accent);
   color: var(--ink);
   font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(0.95rem, 1.35vw, 1.1rem);
-  font-weight: 700;
+  font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+  font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
