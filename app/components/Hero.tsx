@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { siteContent } from "@/src/content/site";
 
 export function Hero() {
@@ -19,6 +21,18 @@ export function Hero() {
             </a>
           </div>
         </div>
+        <figure className="hero-portrait">
+          <Image
+            className="hero-portrait__image"
+            src={hero.portrait.src}
+            alt={hero.portrait.alt}
+            width={hero.portrait.width}
+            height={hero.portrait.height}
+            sizes="(max-width: 720px) 88vw, (max-width: 1050px) 32vw, 368px"
+            quality={90}
+            fetchPriority="high"
+          />
+        </figure>
       </div>
       <dl className="proof-list" aria-label="Selected experience evidence">
         {proof.map((item) => (
