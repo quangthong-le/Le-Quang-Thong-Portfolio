@@ -1,11 +1,33 @@
+"use client";
+
 import Image from "next/image";
 import { siteContent } from "@/src/content/site";
+import { usePortfolioPreferences } from "./usePortfolioPreferences";
 
 export function Certifications() {
+  const { language } = usePortfolioPreferences();
   const { certifications } = siteContent;
   const featured = certifications.featured;
   const selectedCount = 1 + certifications.supporting.length;
   const selectedSummary = `${String(selectedCount).padStart(2, "0")} / ${String(certifications.totalCount).padStart(2, "0")}`;
+
+  const localized =
+    language === "vi"
+      ? {
+          heading: "Chứng chỉ nổi bật",
+          introduction:
+            "Một bộ chọn lọc gần đây hỗ trợ công việc của tôi trong lĩnh vực nền tảng tìm kiếm, SEO kỹ thuật và khám phá bằng AI.",
+          validThrough: "Hiệu lực đến",
+          selectedLabel: "Đã chọn",
+          open: "Mở chứng chỉ",
+        }
+      : {
+          heading: certifications.heading,
+          introduction: certifications.introduction,
+          validThrough: "Valid through",
+          selectedLabel: "Selected",
+          open: "Open certificate",
+        };
 
   return (
     <section
@@ -15,8 +37,8 @@ export function Certifications() {
     >
       <div className="shell">
         <header className="certifications-heading">
-          <h2 id="certifications-title">{certifications.heading}</h2>
-          <p>{certifications.introduction}</p>
+          <h2 id="certifications-title">{localized.heading}</h2>
+          <p>{localized.introduction}</p>
         </header>
 
         <div className="certifications-layout">
@@ -42,12 +64,16 @@ export function Certifications() {
                 <p>{featured.issuer}</p>
                 <h3>{featured.title}</h3>
               </div>
-              <p>Valid through {featured.validThrough}</p>
+              <p>
+                {localized.validThrough} {featured.validThrough}
+              </p>
             </div>
           </article>
 
           <div className="certification-index">
-            <p className="certification-index__label">Selected {selectedSummary}</p>
+            <p className="certification-index__label">
+              {localized.selectedLabel} {selectedSummary}
+            </p>
             <ol>
               {certifications.supporting.map((certificate, index) => (
                 <li key={certificate.title}>
@@ -58,7 +84,7 @@ export function Certifications() {
                     <p className="certification-index__issuer">{certificate.issuer}</p>
                     <h3>{certificate.title}</h3>
                     <p className="certification-index__validity">
-                      Valid through {certificate.validThrough}
+                      {localized.validThrough} {certificate.validThrough}
                     </p>
                     <a
                       className="text-link"
@@ -66,7 +92,7 @@ export function Certifications() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Open certificate ({certificate.format})
+                      {localized.open} ({certificate.format})
                     </a>
                   </div>
                 </li>

@@ -1,18 +1,62 @@
+"use client";
+
 import Image from "next/image";
 import { siteContent } from "@/src/content/site";
+import { usePortfolioPreferences } from "./usePortfolioPreferences";
 
 export function Capabilities() {
+  const { language } = usePortfolioPreferences();
   const { capabilities } = siteContent;
+
+  const localized =
+    language === "vi"
+      ? {
+          heading: "Năng lực",
+          introduction:
+            "Tôi kết hợp bốn lĩnh vực này để biến nghiên cứu tìm kiếm thành một website hoạt động tốt và có thể đo lường hiệu quả.",
+          groups: [
+            {
+              title: "Nghiên cứu và lập kế hoạch SEO",
+              description:
+                "Khảo sát từ khóa và đối thủ, phân tích SERP cũng như ý định tìm kiếm, lập bản đồ từ khóa và xây dựng kế hoạch nội dung.",
+            },
+            {
+              title: "Vận hành nội dung",
+              description:
+                "Kiểm toán nội dung, viết và chỉnh sửa theo chuẩn SEO, cập nhật nội dung, tối ưu liên kết nội bộ và xuất bản trên WordPress.",
+            },
+            {
+              title: "Cấu trúc website và hành trình người dùng",
+              description:
+                "Sắp xếp thông tin, điều hướng, phân cấp trang, wireframe theo nội dung và lộ trình dẫn người dùng đến hành động.",
+            },
+            {
+              title: "SEO kỹ thuật và triển khai",
+              description:
+                "Kiểm tra crawl và lập chỉ mục, chuyển hướng, sitemap, QA metadata, kiểm tra trải nghiệm trên mobile trước khi ra mắt và theo dõi GSC.",
+            },
+          ],
+          toolsTitle: "Công cụ và nền tảng",
+          toolsIntroduction:
+            "Bộ công cụ thực tế hỗ trợ từ nghiên cứu, kiểm toán, xuất bản, đo lường đến di chuyển và ra mắt website.",
+        }
+      : {
+          heading: capabilities.heading,
+          introduction: capabilities.introduction,
+          groups: capabilities.groups,
+          toolsTitle: "Tools and platforms",
+          toolsIntroduction: capabilities.toolsIntroduction,
+        };
 
   return (
     <section className="capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
       <div className="shell">
         <div className="section-intro">
-          <h2 id="capabilities-title">{capabilities.heading}</h2>
-          <p>{capabilities.introduction}</p>
+          <h2 id="capabilities-title">{localized.heading}</h2>
+          <p>{localized.introduction}</p>
         </div>
         <div className="capability-grid">
-          {capabilities.groups.map((group, index) => (
+          {localized.groups.map((group, index) => (
             <article className="capability-group" key={group.title} aria-labelledby={`capability-${index}`}>
               <span className="capability-number" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
@@ -24,8 +68,8 @@ export function Capabilities() {
         </div>
         <div className="tools-row" aria-labelledby="tools-title">
           <div className="tools-copy">
-            <h3 id="tools-title">Tools and platforms</h3>
-            <p>{capabilities.toolsIntroduction}</p>
+            <h3 id="tools-title">{localized.toolsTitle}</h3>
+            <p>{localized.toolsIntroduction}</p>
           </div>
           <ul className="tool-grid">
             {capabilities.tools.map((tool) => (

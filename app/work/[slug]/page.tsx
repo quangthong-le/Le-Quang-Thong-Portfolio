@@ -46,17 +46,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const localizedUi = {
+    back: "← Quay lại dự án",
+    next: project.slug === "pro-caphe" ? "Dự án tiếp theo: SEO đa site" : project.slug === "multi-site-seo-growth" ? "Dự án tiếp theo: Triển khai thương mại điện tử WordPress" : "Quay lại Dự án tiêu biểu",
+  };
+
   return (
     <>
       <Header />
       <main id="main-content" className="case-study-page">
-        <ProjectHero hero={project.hero} />
+        <ProjectHero hero={project.hero} slug={project.slug} />
         <div className="case-study-body shell">
           {project.sections.map((section) => (
-            <ProjectSection section={section} key={section.id} />
+            <ProjectSection section={section} slug={project.slug} key={section.id} />
           ))}
           <nav className="next-project" aria-label="Project navigation">
-            <Link href={project.nextProject.href}>{project.nextProject.label}</Link>
+            <Link href={project.nextProject.href}>{localizedUi.next}</Link>
           </nav>
         </div>
       </main>

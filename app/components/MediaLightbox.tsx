@@ -10,6 +10,8 @@ type MediaLightboxItem = {
   height: number;
   caption?: string;
   previewAspectRatio?: string;
+  previewObjectPosition?: string;
+  previewTransform?: string;
 };
 
 type MediaLightboxProps = {
@@ -115,7 +117,11 @@ export function MediaLightbox({
                     fill
                     quality={88}
                     sizes={previewSizes}
-                    style={{ objectFit: previewObjectFit }}
+                    style={{
+                      objectFit: previewObjectFit,
+                      objectPosition: item.previewObjectPosition ?? "center",
+                      transform: item.previewTransform ?? "none",
+                    }}
                   />
                 </span>
               </button>
@@ -144,27 +150,32 @@ export function MediaLightbox({
         <h2 className="sr-only" id={titleId}>
           Expanded project image
         </h2>
-        <button
-          ref={closeButtonRef}
-          className="media-lightbox__close"
-          type="button"
-          onClick={closeDialog}
-          aria-label="Close image preview"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
-        {isOpen ? (
-          <Image
-            className="media-lightbox__image"
-            src={activeItem.src}
-            alt={activeItem.alt}
-            width={activeItem.width}
-            height={activeItem.height}
-            loading="eager"
-            style={{ width: `min(100%, ${activeItem.width}px)` }}
-            unoptimized
-          />
-        ) : null}
+        <div className="media-lightbox__content">
+          <button
+            ref={closeButtonRef}
+            className="media-lightbox__close"
+            type="button"
+            onClick={closeDialog}
+            aria-label="Close image preview"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+          {isOpen ? (
+            <Image
+              className="media-lightbox__image"
+              src={activeItem.src}
+              alt={activeItem.alt}
+              width={activeItem.width}
+              height={activeItem.height}
+              loading="eager"
+              style={{
+                objectPosition: activeItem.previewObjectPosition ?? "center",
+                transform: activeItem.previewTransform ?? "none",
+              }}
+              unoptimized
+            />
+          ) : null}
+        </div>
       </dialog>
     </>
   );

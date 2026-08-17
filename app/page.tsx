@@ -6,6 +6,7 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { HowIWork } from "./components/HowIWork";
 import { SearchResultsSnapshot } from "./components/SearchResultsSnapshot";
+import { SelectedInsights } from "./components/SelectedInsights";
 import { SelectedWork } from "./components/SelectedWork";
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
         <HowIWork />
         <SelectedWork />
         <SearchResultsSnapshot />
+        <SelectedInsights />
         <Capabilities />
         <Certifications />
         <Contact />
