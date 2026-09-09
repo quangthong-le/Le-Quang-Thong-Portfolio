@@ -72,9 +72,9 @@ export const siteContent = {
   ] satisfies NavigationItem[],
   hero: {
     eyebrow: "Le Quang Thong · SEO Specialist",
-    headline: "I’m curious about how search, content, and websites work together.",
+    headline: "Search strategy. Content. Technical SEO. One connected process.",
     introduction:
-      "That curiosity keeps me involved from research and planning through WordPress publishing, technical checks, and performance monitoring.",
+      "I work from research and planning through publishing, optimization, and performance monitoring.",
     portrait: {
       src: "/images/about/le-quang-thong.jpg",
       alt: "Le Quang Thong",

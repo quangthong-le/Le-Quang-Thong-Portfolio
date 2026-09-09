@@ -1,4 +1,5 @@
-:root {
+:root,
+html[data-theme="light"] {
   color-scheme: light;
   --page: #f5f7f8;
   --surface: #e9edf0;
@@ -1989,7 +1990,7 @@ html[data-theme="dark"] .mobile-nav nav {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --page: #101318;
     --surface: #171c23;
     --surface-raised: #1b2129;
@@ -2005,7 +2006,7 @@ html[data-theme="dark"] .mobile-nav nav {
     --overlay: rgb(5 7 10 / 91%);
   }
 
-  .mobile-nav nav {
+  :root:not([data-theme]) .mobile-nav nav {
     box-shadow: 0 1.2rem 3rem rgb(4 7 11 / 45%);
   }
 }

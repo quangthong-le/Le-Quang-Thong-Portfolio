@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 
 export type PortfolioLanguage = "en" | "vi";
 export type PortfolioTheme = "light" | "dark";
@@ -13,10 +13,11 @@ type PortfolioPreferences = {
 const LANGUAGE_KEY = "portfolio-language";
 const THEME_KEY = "portfolio-theme";
 const EVENT_NAME = "portfolio-preferences-change";
+const DEFAULT_PREFERENCES: PortfolioPreferences = { language: "en", theme: "light" };
 
 function readPreferences(): PortfolioPreferences {
   if (typeof window === "undefined") {
-    return { language: "en", theme: "light" };
+    return DEFAULT_PREFERENCES;
   }
 
   const storedLanguage = window.localStorage.getItem(LANGUAGE_KEY) as PortfolioLanguage | null;
@@ -42,9 +43,9 @@ function emitPreferences(preferences: PortfolioPreferences) {
 }
 
 export function usePortfolioPreferences() {
-  const [preferences, setPreferences] = useState<PortfolioPreferences>(() => readPreferences());
+  const [preferences, setPreferences] = useState<PortfolioPreferences>(DEFAULT_PREFERENCES);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const apply = () => {
       const next = readPreferences();
       setPreferences(next);

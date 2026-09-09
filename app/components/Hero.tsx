@@ -12,11 +12,11 @@ export function Hero() {
   const localizedHero =
     language === "vi"
       ? {
-          eyebrow: "Lê Quang Thông · Chuyên gia SEO",
-          headline: "Tôi quan tâm đến cách tìm kiếm, nội dung và website vận hành cùng nhau.",
+          eyebrow: "Le Quang Thong · SEO Specialist",
+          headline: "Chiến lược tìm kiếm. Nội dung. Technical SEO. Một quy trình xuyên suốt.",
           introduction:
-            "Sự quan tâm đó kéo tôi từ nghiên cứu, lập kế hoạch, xuất bản trên WordPress, kiểm tra kỹ thuật cho đến theo dõi hiệu quả thực tế.",
-          primaryAction: { label: "Xem dự án đã làm", href: "#work" },
+            "Tôi tham gia từ nghiên cứu và lập kế hoạch đến xuất bản, tối ưu và theo dõi hiệu quả.",
+          primaryAction: { label: "Xem dự án", href: "#work" },
           secondaryAction: { label: "Liên hệ", href: "#contact" },
         }
       : {
